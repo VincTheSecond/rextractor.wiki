@@ -9,11 +9,9 @@ RExtractor HTTP interface allows users to submit new documents, obtain document 
 * no GET and POST parameters required
 * returns a HTML document with component statuses. If everything is OK, server returns “[OK]” on the first line and states of components on other lines. Lines are separated by newline character (‘\n’). In case of an error, server returns “[ERROR]” on the first line and error message follows on the second line.
 * sample request:
-
      ./?command=server-state
 
 * sample output:
-
      [OK] 
      Conversion server is ON.
      NLP server is ON. 
@@ -67,7 +65,7 @@ RExtractor HTTP interface allows users to submit new documents, obtain document 
 * returns a HTML document with result of the operation. If everything is OK, server returns “[OK]” on the first line. Lines are separated by newline character (‘\n’). In case of an error, server returns “[ERROR]” on the first line and error message follows on the second line.
 * sample request:
 
-      http://odcs.xrg.cz/devel-rextractor/?command=document-delete&doc_id=test01
+      ./?command=document-delete&doc_id=test01
 
 * sample output:
 
