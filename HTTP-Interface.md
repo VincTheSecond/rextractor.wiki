@@ -2,6 +2,14 @@ RExtractor HTTP interface allows users to submit new documents, obtain document 
 
 ### Server administration
 
+#### Server start
+
+This command is available only in BASH interface.
+
+#### Server stop
+
+This command is available only in BASH interface.
+
 #### Server state
 
 ```
@@ -23,7 +31,6 @@ Entity server is ON.
 Relation server is ON. 
 Export server is ON.
 ```
-
 ### Document handling
 
 #### Document state
@@ -67,7 +74,7 @@ doc_content: <p>Test sentence</p>
 Submitted correctly.
 ```
 
-#### Document delete
+#### Document deletion
 
 ```
 ./?command=document-delete
@@ -83,6 +90,26 @@ Submitted correctly.
 ```
 [OK] 
 Deleted.
+```
+
+### HTML presentation of processed documents
+
+#### Annotations in HTML format
+
+```
+./?command=content-html
+```
+* GET parameters:
+  * doc_id -- document identifier
+* returns a HTML document with original document with marked entities. Entities are marked with `<span>` HTML tags. An unique identifier for each text-chunk is given in the attribute `id`. All annotations have also CSS class `chunk`. If everything is OK, server returns `[OK]` on the first line and input HTML document on the other lines. Lines are separated by newline character (‘\n’). In case of an error, server returns `[ERROR]` on the first line and error message follows on the second line.
+* sample request:
+```
+./?command=content-html&doc_id=test01
+```
+* sample output:
+```
+[OK] 
+<p>Test <span id="1" class="chunk">sentence</span></p>
 ```
 
 ### Export of processed documents
