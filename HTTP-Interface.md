@@ -112,6 +112,31 @@ Deleted.
 <p>Test <span id="1" class="chunk">sentence</span></p>
 ```
 
+#### Chunk details
+
+```
+./?command=content-chunks
+```
+* GET parameters:
+  * doc_id -- document identifier
+  * chunk_id -- text chunk identifier
+* returns details about specified text chunk. For each entity which uses given text chunk return these data fields separated by `\t`:
+  * identifier of the entity
+  * original form of the entity from DBE
+  * type of the entity from DBE
+* If everything is OK, server returns `[OK]` on the first line and entities details on the other lines. Lines are separated by newline character (‘\n’). In case of an error, server returns `[ERROR]` on the first line and error message follows on the second line.
+* sample request:
+```
+./?command=content-chunks&doc_id=test01&chunk_id=1
+```
+* sample output:
+```
+[OK] 
+123   sentence   piece of text
+```
+
+
+
 ### Export of processed documents
 
 #### Export of annotated document
