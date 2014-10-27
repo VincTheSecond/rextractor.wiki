@@ -84,3 +84,72 @@ Submitted correctly.
 [OK] 
 Deleted.
 ```
+
+### Export of processed documents
+
+#### Export of annotated document
+
+```
+./?command=export-document
+```
+* GET parameters:
+  * doc_id -- document identifier
+* returns a HTML document with annotated entities. If everything is OK, server returns original HTML document with new text chunks annotated with tags “<annotation>”. Lines are separated by newline character (‘\n’). In case of an error, server returns “[ERROR]” on the first line and error message follows on the second line.
+* sample request:
+```
+./?command=export-document&doc_id=test01
+```
+sample output:
+```
+<p>Test <annotation id=”1”>sentence</annotation></p>
+```
+
+#### Export of annotation description
+
+```
+./?command=export-description
+```
+* GET parameters:
+  * doc_id -- document identifier
+* returns a XML document with description of annotated entities and relations. If everything is OK, server returns XML document. Lines are separated by newline character (‘\n’). In case of an error, server returns a HTML document with text “[ERROR]” on the first line and error message follows on the second line.
+* sample request:
+```
+./?command=export-description&doc_id=test01
+```
+* sample output:
+```
+<?xml version="1.0" encoding="utf-8"?>
+<document>
+      <metadata/>
+      <entities/>
+      <relations/>
+</document>
+```
+
+### Lists of documents
+
+#### List of documents
+
+```
+./?command=list-(submit|convert|nlp|entity|relation|export)
+```
+* GET parameters (optional):
+  * fromDate -- date in format YYYY-MM-DD
+  * fromDateTime -- date and time in format YYYY-MM-DDTHH:MM:SS
+  * toDate -- date in format YYYY-MM-DD
+  * toDateTime -- date and time in format YYYY-MM-DDTHH:MM:SS
+* returns a HTML document with list of document with the status “exported”. If everything is OK, server returns HTML document with document ids. Each document id is printed on separate line. Lines are separated by newline character (‘\n’). In case of an error, server returns a HTML document with text “[ERROR]” on the first line. An error message follows on the second line.
+one can use date and time parameters to filter just the document which were exported in specified time interval. Here is the list of available combination of datetime parameters:
+   * fromDate -- returns documents exported from fromDate, 00:00:00 to the present
+   * fromDate, toDate -- returns documents exported from fromDate, 00:00:00 to toDate, 23:59:59
+   * fromDateTime -- returns documents exported from fromDateTime to the present
+   * fromDateTime, toDateTime -- returns documents exported from fromDateTime to toDateTime
+* sample request:
+```
+./?command=list-export&fromDate=2014-09-01
+```
+* sample output:
+```
+test01
+test02
+```
