@@ -114,8 +114,9 @@ This command is available only in HTTP interface. One can access to annotated do
 
 #### Details about documents
 
+```
 ./rextractor list-all START LIMIT
-
+```
 * returns a list of documents submitted into collection. Each document is described by these data fields (separated by `\t`):
     * document ID
     * submission time
