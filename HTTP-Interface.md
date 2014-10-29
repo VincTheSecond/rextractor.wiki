@@ -135,7 +135,39 @@ Deleted.
 123   sentence   piece of text
 ```
 
+#### List of relations
 
+```
+./?command=content-relations
+```
+* GET parameters:
+  * doc_id -- document identifier
+* returns details about relations detected in processed document. Relations are grouped by DBR query. Request returns HTML document. For each DBR query returns following lines:
+  * `<h4>Query ID</h4>`
+  * `<i>Query description</i>`
+  * List of relations. Data fields separated by `\t`:
+     * DBR Query ID
+     * Entity ID for subject
+     * Ontological concept for subject
+     * Text (textual form of specified entity) for subject
+     * Entity ID for predicate
+     * Ontological concept for predicate
+     * Text (textual form of specified entity) for predicate
+     * Entity ID for object
+     * Ontological concept for object
+     * Text (textual form of specified entity) for object
+* If everything is OK, server returns `[OK]` on the first line and entities details on the other lines. Lines are separated by newline character (‘\n’). In case of an error, server returns `[ERROR]` on the first line and error message follows on the second line.
+* sample request:
+```
+./?command=content-relations&doc_id=test01
+```
+* sample output:
+```
+[OK] 
+<h4>Relation #05</h4>
+<i>Definitions</i>
+05	81	Defined entity	expense	561	hasDefinition	is	1297	Definition     an outflow of money
+```
 
 ### Export of processed documents
 
@@ -190,7 +222,7 @@ sample output:
   * fromDateTime -- date and time in format YYYY-MM-DDTHH:MM:SS
   * toDate -- date in format YYYY-MM-DD
   * toDateTime -- date and time in format YYYY-MM-DDTHH:MM:SS
-* returns a HTML document with list of document with the status “exported”. If everything is OK, server returns HTML document with document ids. Each document id is printed on separate line. Lines are separated by newline character (‘\n’). In case of an error, server returns a HTML document with text “[ERROR]” on the first line. An error message follows on the second line.
+* returns a HTML document with list of document with status specified in the command. If everything is OK, server returns HTML document with document ids. Each document id is printed on separate line. Lines are separated by newline character (‘\n’). In case of an error, server returns a HTML document with text “[ERROR]” on the first line. An error message follows on the second line.
 one can use date and time parameters to filter just the document which were exported in specified time interval. Here is the list of available combination of datetime parameters:
    * fromDate -- returns documents exported from fromDate, 00:00:00 to the present
    * fromDate, toDate -- returns documents exported from fromDate, 00:00:00 to toDate, 23:59:59
@@ -204,4 +236,33 @@ one can use date and time parameters to filter just the document which were expo
 ```
 test01
 test02
+```
+
+#### Details about documents
+
+```
+./?command=list-all
+```
+* GET parameters (optional):
+  * start -- specifies the offset of the first document to return
+  * limit -- specifies the maximum number of documents to return
+* returns a HTML document with list of documents. Each document is described by these data fields:
+  * document ID
+  * submission time
+  * document status
+* If everything is OK, server returns HTML document with text "[OK]" on the first line. Second line contains information about whole collection. Data fields are separated by tabulator character (`\t`) and express:
+  * total number of submitted documents
+  * start
+  * limit
+* Other lines contain data about documents, as specified above. Each document is printed on separate line. Lines are separated by newline character (‘\n’). In case of an error, server returns a HTML document with text “[ERROR]” on the first line. An error message follows on the second line.
+* sample request:
+```
+./?command=list-all&start=0&limit=2
+```
+* sample output:
+```
+[OK]
+16	0	10
+test01	2014-10-27 13:42:43	720 Document exported successfully.
+test05	2014-10-22 14:56:43	720 Document exported successfully.
 ```
