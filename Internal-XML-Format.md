@@ -13,7 +13,7 @@ Here is description of elements used in internal XML documents:
  * No attributes.
 
 * **document → body → text**
- * One piece of text to processing. Entities and relations will be detected independently for each text element. This element could contain one or several sentences.
+ * One piece of text to process. Entities and relations will be detected independently for each text element. This element could contain one or several sentences.
  * Attributes:
    * id
      * Unique identifier of source text.
