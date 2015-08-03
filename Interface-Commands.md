@@ -26,8 +26,8 @@ Here is a quick referece of commands available in BASH and HTTP interface:
 | 6 | list-export | x | x |
 | 7 | list-all | x | x |
 |   | **Strategies** | | |
-| 1 | strategy-html | x | |
+| 1 | strategy-html | | x |
 |   | **DBE** | | |
-| 1 | dbe-html | x | |
+| 1 | dbe-html | | x |
 |   | **DBR** | | |
-| 1 | dbr-html | x | |
+| 1 | dbr-html | | x |
