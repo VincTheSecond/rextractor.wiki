@@ -248,7 +248,12 @@ test02
 * GET parameters (optional):
   * start -- specifies the offset of the first document to return
   * limit -- specifies the maximum number of documents to return
-* returns a HTML document with list of documents. Each document is described by these data fields:
+  * order by -- specifies the key attribute for the sorting. Available values:
+    * ctime -- timestamp of the document submission
+    * status -- state of the processing of the document 
+    * id -- document identifier
+  * order dir -- specifies the direction of the ordering. Possible directions 
+* returns a HTML document with list of documents ordered by given attribute and direction. Each document is described by these data fields:
   * document ID
   * submission time
   * document status
