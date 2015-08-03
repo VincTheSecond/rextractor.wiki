@@ -61,12 +61,14 @@ Export server is ON.
 * POST parameters:
   * doc_id -- document identifier
   * doc_content -- document content
+  * doc_strategy -- extraction strategy to be applied on the document
 * returns a HTML document with result of the submission. If everything is OK, server returns “[OK]” on the first line. Lines are separated by newline character (‘\n’). In case of an error, server returns “[ERROR]” on the first line and error message follows on the second line.
 * sample request:
 ```
 ./?command=document-submit
 doc_id: test01
 doc_content: <p>Test sentence</p>
+doc_strategy: strategy_01
 ```
 * sample output:
 ```
